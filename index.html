@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>观风录 · 总目 | The Marginalia</title>
+<style>
+  :root {
+    --paper: #f1eadf;
+    --light: #faf5eb;
+    --card-hover: #fffdf8;
+    --ink: #293e34;
+    --body: #2b2b2b;
+    --red: #88422e;
+    --muted: #655b4e;
+    --rule: #d4c8b4;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--body);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: min(100% - 2rem, 72rem);
+    margin: auto;
+  }
+  header.site-header {
+    margin-top: clamp(1.25rem, 4vw, 3rem);
+    padding: 1rem 0 1.35rem;
+    border-top: 3px double var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  .masthead {
+    color: var(--red);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0.18em 0 0;
+    color: var(--ink);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+  }
+  h1 span {
+    font-size: 0.5em;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-left: 0.35rem;
+  }
+  .toolbar {
+    margin: 1.25rem 0 1.75rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--light);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+  }
+  .controls {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .controls label {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .controls label:first-child {
+    flex: 1 1 15rem;
+  }
+  input, select, button {
+    max-width: 100%;
+    accent-color: var(--ink);
+    color: var(--ink);
+    font: inherit;
+  }
+  input:not([type="checkbox"]), select, button {
+    min-height: 2.15rem;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: #fff;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.875rem;
+  }
+  button {
+    cursor: pointer;
+    font-weight: 500;
+    background: var(--paper);
+  }
+  button:hover {
+    background: #e7ddd0;
+  }
+  a {
+    color: var(--red);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(136, 66, 46, 0.35);
+  }
+  a:hover {
+    border-bottom-color: var(--red);
+  }
+  :focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+  }
+  #feedback {
+    margin: 0.6rem 0 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  .issue {
+    margin-bottom: 2.5rem;
+    scroll-margin: 1rem;
+  }
+  .issue-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.2rem;
+    padding: 0.75rem 0.2rem;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 0.65rem;
+  }
+  .issue-title-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem 0.9rem;
+  }
+  .date {
+    color: var(--red);
+    font-size: 0.92rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 1.22rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .count {
+    font-size: 0.82rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .issue-info {
+    padding: 0 0.2rem 0.85rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .entries {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .entries li {
+    background: var(--light);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    scroll-margin: 1rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .entries li:hover {
+    background: var(--card-hover);
+    border-color: #9f9380;
+    box-shadow: 0 4px 14px rgba(41, 62, 52, 0.06);
+  }
+  .item-tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--red);
+    letter-spacing: 0.06em;
+  }
+  h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .meta {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .signal {
+    margin: 0.15rem 0 0.35rem;
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: var(--body);
+  }
+  .card-foot {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    border-top: 1px dashed rgba(188, 173, 149, 0.7);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+  .links {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .reader {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .reader select {
+    min-height: 1.75rem;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.8rem;
+  }
+  footer {
+    padding: 1.5rem 0 3rem;
+    color: var(--muted);
+    font-size: 0.84rem;
+    border-top: 1px solid var(--rule);
+  }
+  [hidden] { display: none !important; }
+  @media (max-width: 780px) {
+    .entries {
+      grid-template-columns: 1fr;
+    }
+    .controls label {
+      min-width: 0;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+<header class="site-header"><div class="masthead" lang="en">The Marginalia</div><h1>观风录 <span>总目</span></h1></header>
+<main>
+  <section class="toolbar" aria-label="目录筛选" hidden>
+    <div class="controls">
+      <label>搜索<input id="search" type="search" placeholder="标题、作者、来源或关键词"></label>
+      <label>四象限<select id="quadrant"><option value="">全部</option><option value="Q1">Q1 资本、商业、经济与物质文明</option><option value="Q2">Q2 科学、技术、心理与认识论</option><option value="Q3">Q3 社会、权力、历史与思想文明</option><option value="Q4">Q4 艺术、审美、象征、宗教与生活世界</option></select></label>
+      <label>阅读状态<select id="reading"><option value="all">全部</option><option value="unread">未读</option><option value="read">已读</option><option value="deep">深挖</option><option value="star">收藏</option></select></label>
+      <label>日期<select id="date"><option value="">历期</option></select></label>
+      <button id="today" type="button">今天</button><button id="yesterday" type="button">昨天</button>
+      <button id="reset" type="button">重置</button>
+    </div>
+    <p id="feedback" role="status"></p>
+    <p id="storage" hidden>浏览器限制本地保存。阅读状态仅保留至关闭页面。</p>
+  </section>
+  <section class="issue" id="gw-chat-20261206-withheld" data-date="2026-12-06">
+<div class="issue-head"><div class="issue-title-group"><span class="date">2026-12-06</span><h2>暂缓刊发</h2></div><span class="count">暂缓刊发 · 0 条</span></div>
+<div class="issue-info">该次运行未能完成联网检索与原文核验，原刊留空。 · <a href="https://chatgpt.com/c/6b1496af-7e04-83ec-b4e0-0aebbfc92845">查阅本期记录</a></div>
+
+</section>
+<section class="issue" id="gw-notion-20261205" data-date="2026-12-05">
+<div class="issue-head"><div class="issue-title-group"><span class="date">2026-12-05</span><h2>12 月 5 日刊</h2></div><span class="count">不完整 · 6 条</span></div>
+<div class="issue-info">原刊仅收 6 条。#01 与 #05 原刊仅有索引及有限正文，全文核验未完成。4 条与往期使用同一篇来源。 · <a href="https://app.notion.com/p/The-Marginalia-42d00dc3b32f80bbbdb3d946019223e7#42d00dc3b32f801eb089ce67043c4064">查阅本期记录</a></div>
+<ol class="entries"><li id="gw-notion-20261205-01" data-quadrant="Q1">
+<div class="item-tag">01 / Q1 · 资本、商业、经济与物质文明</div>
+<h3>当金融市场开始出售寻找超额收益的能力</h3>
+<p class="meta">Marc Rubinstein · Net Interest · 原刊记录 2026-11-06 · The Insatiable Demand for Alpha</p>
+<p class="signal">从阿拉斯加石油租权拍卖带来的巨额主权财富切入，追踪机构投资者对“超额收益（Alpha）”的饥渴如何从筛选基金经理演变为直接购买策略容量；当越来越多人同时追逐有限的定价错误时，Alpha 本身就成了会被规模稀释的稀缺品。</p>
+<div class="card-foot">
+<p class="links"><a href="https://www.netinterest.co/p/the-insatiable-demand-for-alpha">原文</a> · 已核对链接 · 当期全文核验未完成 · <a href="#gw-002-01">同源选题</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-notion-20261205-02" data-quadrant="Q2">
+<div class="item-tag">02 / Q2 · 科学、技术、心理与认识论</div>
+<h3>【认知对位】人类真正缺乏的，可能恰恰是自己并不渴望的东西</h3>
+<p class="meta">Adam Mastroianni · Experimental History · 原刊记录 2026-09-15 · There Is No Epidemic of Loneliness, but There Is an Epidemic of Scurvy</p>
+<p class="signal">文章用坏血病作核心比喻：远洋水手缺的不是“对橘子的渴望”，而是身体自己意识不到的维生素 C；同样地，现代人虽然在问卷里未必比前人更常自称“孤独”，但独处时间暴增、弱连接减少正在悄然侵蚀心理与社会健康，只靠主观感受无法察觉这种结构性营养不良。</p>
+<div class="card-foot">
+<p class="links"><a href="https://www.experimental-history.com/p/there-is-no-epidemic-of-loneliness">原文</a> · <a href="#gw-002-04">同源选题</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-notion-20261205-03" data-quadrant="Q2">
+<div class="item-tag">03 / Q2 · 科学、技术、心理与认识论</div>
+<h3>人工智能的感官未必需要长在人工智能身上</h3>
+<p class="meta">Simon Willison · 个人博客 · 原刊记录 2026-11-09 · Locating the Source of a Mysterious Beep with Claude</p>
+<p class="signal">Simon Willison 在杂物间遇到一声每隔几分钟响一次、怎么也找不到来源的神秘电子蜂鸣。他没有期待 AI 直接“长出耳朵”，而是自己用手机和多台设备在房间不同角落录制音频与时间差，再把波形线索交给 Claude 协同分析，最终精准定位了声源——展示了“人充当物理传感器 + AI 负责信号推理”的轻量人机协作范式。</p>
+<div class="card-foot">
+<p class="links"><a href="https://simonwillison.net/2026/Nov/9/mysterious-beeps/">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-notion-20261205-04" data-quadrant="Q3">
+<div class="item-tag">04 / Q3 · 社会、权力、历史与思想文明</div>
+<h3>【认知对位】苏联的致命问题，也许恰恰是领导人重新认真对待了共产主义</h3>
+<p class="meta">Stephen Kotkin · Works in Progress · 原刊记录 2026-11-06 · Communism Killed the Soviet Union</p>
+<p class="signal">Stephen Kotkin 抓住一条常被忽略的时间线：苏联的政治松动早于经济全面崩盘。当最高领导层试图通过改革自我净化、重新赋予意识形态合法性时，反而拆掉了维持帝国运转的政治高压阀，使原本被压抑的加盟共和国与社会矛盾在没有替代制度的情况下瞬间总爆发。</p>
+<div class="card-foot">
+<p class="links"><a href="https://worksinprogress.co/issue/soviet-disunion/">原文</a> · <a href="#gw-001-06">同源选题</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-notion-20261205-05" data-quadrant="Q4">
+<div class="item-tag">05 / Q4 · 艺术、审美、象征、宗教与生活世界</div>
+<h3>文艺复兴时期最危险的标点符号：括号</h3>
+<p class="meta">Florence Hazrat · The Public Domain Review · 原刊记录 2026-09-30 · Philip Sidney and the Extreme (Dis)graces of the Parenthesis</p>
+<p class="signal">伊拉斯谟曾把圆括号戏称为“小月亮（lunulae）”，而在伊丽莎白时代的英国诗人菲利普·锡德尼（Philip Sidney）笔下，括号成了最危险也最迷人的修辞装置：它允许作者在主线叙事中途生生劈开一道缝隙，塞进私密旁白、自我怀疑与第二条并行思绪，让线性印刷文本突然拥有了立体声场。</p>
+<div class="card-foot">
+<p class="links"><a href="https://publicdomainreview.org/essay/philip-sidney-and-the-extreme-disgraces-of-the-parenthesis/">原文</a> · 已核对链接 · 当期全文核验未完成</p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-notion-20261205-06" data-quadrant="Q4">
+<div class="item-tag">06 / Q4 · 艺术、审美、象征、宗教与生活世界</div>
+<h3>一座城市的美，不必依赖漂亮的建筑</h3>
+<p class="meta">Samuel Hughes、Phoebe Arslanagic-Little · Works in Progress · 原刊记录 2026-11-03 · The Forgotten Formula for Lovable Cities</p>
+<p class="signal">大阪的许多街巷充斥着廉价铁皮、电线与毫无美感的普通公寓，却依然让行人流连忘返。文章借 Camillo Sitte 的空间法则指出，城市魅力的决定性变量是街廓围合度、适度弯曲的视线遮挡以及高密度小尺度界面——只要空间比例对了，平庸甚至粗糙的单体建筑也能组合成极富生命力的街道。</p>
+<div class="card-foot">
+<p class="links"><a href="https://worksinprogress.co/issue/the-forgotten-formula-for-lovable-cities/">原文</a> · <a href="#gw-001-12">同源选题</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li></ol>
+</section>
+<section class="issue" id="gw-002" data-date="2026-12-04">
+<div class="issue-head"><div class="issue-title-group"><span class="date">2026-12-04</span><h2>No.002 · V3.0 编辑标准</h2></div><span class="count">已归档 · 12 条</span></div>
+<div class="issue-info">同日两期，保留原刊标注。原刊与 No.001 同标 12 月 4 日。#07 的原文链接待补。 · <a href="https://app.notion.com/p/The-Marginalia-42d00dc3b32f80bbbdb3d946019223e7#42d00dc3b32f807db629dabdb116021f">查阅本期记录</a></div>
+<ol class="entries"><li id="gw-002-01" data-quadrant="Q1">
+<div class="item-tag">01 / Q1 · 资本、商业、经济与物质文明</div>
+<h3>最好的投资策略，恰恰可能是无法大规模复制的投资策略</h3>
+<p class="meta">Marc Rubinstein · Net Interest · 原刊记录 2026-11-06 · The Insatiable Demand for Alpha</p>
+<p class="signal">阿拉斯加永久基金最初通过母基金（FOF）配置对冲基金，截至 2016 年的十年间年化收益仅 3.4%，还要承担两层管理费；收回筛选权直投管理人后，九年间年化升至 6.7% 且零年度亏损。但基金随即撞上一堵硬墙：真正能稳定产生超额收益（Alpha）的策略存在极强的容量上限，资金盘子越大，寻找足够深厚交易对手的难度越高——资本规模本身成了侵蚀超额收益的力量。</p>
+<div class="card-foot">
+<p class="links"><a href="https://www.netinterest.co/p/the-insatiable-demand-for-alpha">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-002-02" data-quadrant="Q1">
+<div class="item-tag">02 / Q1 · 资本、商业、经济与物质文明</div>
+<h3>巴菲特寻找的不是廉价股票，而是被错误定价的恐惧</h3>
+<p class="meta">Marc Rubinstein · Net Interest · 原刊记录 2026-12-02 · Bye Bye Buffett</p>
+<p class="signal">1963 年“色拉油诈骗案”爆发时，骗子利用油浮在水上的物理特性伪造储油罐库存，让美国运通旗下仓储公司背上约 1.5 亿美元担保责任，股价腰斩。巴菲特却拿出合伙企业约 40% 的资金重仓买入：他通过实地观察餐厅与商户发现，消费者依然照常刷卡、买旅行支票。他把“一次性的资产负债表危机”与“长期不可替代的商业信誉”分开估值，次年美国运通便净赚 1,250 万美元。</p>
+<div class="card-foot">
+<p class="links"><a href="https://www.netinterest.co/p/bye-bye-buffett">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-002-03" data-quadrant="Q1">
+<div class="item-tag">03 / Q1 · 资本、商业、经济与物质文明</div>
+<h3>【认知对位】房屋越来越贵，有一部分原因竟然是我们不会统计进步</h3>
+<p class="meta">Brian Potter · Construction Physics · 原刊记录 2026-11-06 · How Do Building Codes Affect the Price of Housing?</p>
+<p class="signal">美国住宅建造成本连年攀升，人们常归咎于建筑业停滞或土地分区管制，但 Brian Potter 用数据拆解了另一大推手：建筑规范（Building Codes）的不断加码，平均每年推高 0.5%–1% 的建造成本，且成本高度集中在少数条款（如 2018 年要求施工非工作时段防火监控、或北美公寓强制双楼梯走廊直接增加 6%–13% 成本）。同时他也提醒，喷淋系统等安全规范带来了极高的生命收益比，而传统房价统计却未能扣除这些隐性品质提升。</p>
+<div class="card-foot">
+<p class="links"><a href="https://www.construction-physics.com/p/how-do-building-codes-affect-the">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-002-04" data-quadrant="Q2">
+<div class="item-tag">04 / Q2 · 科学、技术、心理与认识论</div>
+<h3>【认知对位】全社会的孤独危机，可能有一部分是统计学制造出来的</h3>
+<p class="meta">Adam Mastroianni · Experimental History · 原刊记录 2026-09-15 · There Is No Epidemic of Loneliness, but There Is an Epidemic of Scurvy</p>
+<p class="signal">媒体热衷于引用“超半数美国人感到孤独”的单一时点问卷，宣称现代社会正爆发前所未有的“孤独流行病”。心理学家 Adam Mastroianni 核查跨年代追踪数据后发现，自报孤独感近数十年来其实相当平稳甚至略有下降，真正剧烈上升的是客观的“独处时间”——人们就像早期水手一样，未必主观觉得自己“缺维 C”，却已经在不知不觉中陷入了缺乏真实社交连接的“坏血病”。</p>
+<div class="card-foot">
+<p class="links"><a href="https://www.experimental-history.com/p/there-is-no-epidemic-of-loneliness">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-002-05" data-quadrant="Q2">
+<div class="item-tag">05 / Q2 · 科学、技术、心理与认识论</div>
+<h3>企业真正缺少的，已经不是 AI 使用说明书</h3>
+<p class="meta">Ethan Mollick · One Useful Thing · 原刊记录 2026-11-30 · The Organizational AI Gap</p>
+<p class="signal">大多数企业部署 AI 的困境不再是员工不会写提示词，而是组织内部的知识筛选机制失灵：一端是底层员工自发攒出大量零散低质的 Prompt 清单，把真正高价值的做法淹没在噪音里；另一端是法务与管理层以缓慢的逐层审批卡死创新，导致有效经验无法横向扩散。组织真正缺的，是识别并沉淀一线“秘密经验”的制度通道。</p>
+<div class="card-foot">
+<p class="links"><a href="https://www.oneusefulthing.org/p/the-organizational-ai-gap">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-002-06" data-quadrant="Q2">
+<div class="item-tag">06 / Q2 · 科学、技术、心理与认识论</div>
+<h3>【认知对位】政府和慈善机构最应该学习的，竟然是古代祭司的谦卑</h3>
+<p class="meta">Adam Mastroianni · Experimental History · 原刊记录 2026-11-10 · We Need More Goat Sacrifices</p>
+<p class="signal">面对大型教育拨款、贫困地区“一人一电脑”等善意满满的社会项目，随机对照实验（RCT）屡屡测出“接近零效果”，但社会科学和政策界很少承认失败，总是用“换个指标看或许有用”来续命。Mastroianni 调侃道：古代祭司求雨失败还会把山羊献祭掉以示敬畏，现代社会干预者却从不为无效的理论举行葬礼，因为善意与投入早已取代了结果检验。</p>
+<div class="card-foot">
+<p class="links"><a href="https://www.experimental-history.com/p/we-need-more-goat-sacrifices">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-002-07" data-quadrant="Q3">
+<div class="item-tag">07 / Q3 · 社会、权力、历史与思想文明</div>
+<h3>【认知对位】创造国家的也许不是农民的谷仓，而是游牧民族的马厩</h3>
+<p class="meta">Lhamsuren Munkh-Erdene · Aeon · 原刊记录 2026-11-16 · The Horse Made the State</p>
+<p class="signal">主流历史观（如斯科特的《反谷》或拉铁摩尔的边疆理论）常认为国家诞生于定居农业与可征税的谷物盈余。蒙古历史与人类学家 Munkh-Erdene 提出反论：真正催生大规模政治统治的不是粮食，而是马匹、驴、骆驼与船只带来的“高速交通与征服能力”。从欧亚草原帝国到北美科曼奇人，正是游牧骑兵的机动性率先打破了小规模平等社群的边界，确立了对暴力的垄断。</p>
+<div class="card-foot">
+<p class="links">原文链接待补</p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-002-08" data-quadrant="Q3">
+<div class="item-tag">08 / Q3 · 社会、权力、历史与思想文明</div>
+<h3>印度曾经先创造选民，再创造公民；如今这套逻辑正在倒转</h3>
+<p class="meta">Niraja Gopal Jayal · The India Forum · 原刊记录 2026-11-12 · Voters and Citizens: From Inclusion to Exclusion in Contemporary India</p>
+<p class="signal">1947 年印度分治独立后，甚至在宪法正式生效确立公民身份之前，就已经先行编制了普选选民名册，尽量把印巴分治难民与妇女纳入投票体；但在当代印度，从 2019 年《公民身份法》修正案到近年选民名册的严格核查（如比哈尔邦专项核查争议），国家逻辑正从“普惠纳入”转向“层层自证清白”，把原本的选民变成需要不断证明资格的待定公民。</p>
+<div class="card-foot">
+<p class="links"><a href="https://www.theindiaforum.in/politics/voters-and-citizens-inclusion-exclusion-contemporary-india">原文</a> · 简报注明 7 月原刊、11 月增补</p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-002-09" data-quadrant="Q3">
+<div class="item-tag">09 / Q3 · 社会、权力、历史与思想文明</div>
+<h3>一款战争游戏无意中复活了二十世纪最危险的经济学幻想</h3>
+<p class="meta">Bret Devereaux · ACOUP · 原刊记录 2026-10-30 · Teaching Paradox: Hearts of Iron IV, Part IVb: Iron Ends</p>
+<p class="signal">历史学者 Bret Devereaux 剖析热门二战大战略游戏《钢铁雄心 IV》的经济模型，指出游戏里切换“战时经济”或“全面动员”居然能直接提升生产效率、让所有参战国打完仗后工厂比战前更多，甚至无视战略轰炸对工业的永久摧毁。这种设计无意中复活了二战前军国主义者的幻想——把战争当成拉动生产的引擎，却抹去了真实战争中英法破产、外援依赖、债务黑洞与民用惨重损毁的代价。</p>
+<div class="card-foot">
+<p class="links"><a href="https://acoup.blog/2026/10/30/teaching-paradox-hearts-of-iron-iv-part-ivb-iron-ends/">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-002-10" data-quadrant="Q4">
+<div class="item-tag">10 / Q4 · 艺术、审美、象征、宗教与生活世界</div>
+<h3>一条狗如何帮助文艺复兴画家赢得与宗教裁判所的战争</h3>
+<p class="meta">Thomas W. Laqueur · The Public Domain Review · 原刊记录 2026-09-16 · Veronese’s Dogs</p>
+<p class="signal">1573 年威尼斯画家委罗内塞因在巨幅《最后的晚餐》里画入日耳曼士兵、流鼻血的仆人、弄臣和一条猎犬，遭宗教裁判所传唤并限期三个月自费修改，要求把狗擦掉换成抹大拉。委罗内塞出庭后对画面人物连一笔都没改，只在柱脚添了两行《路加福音》拉丁铭文，将画作改名为《利未家的宴会》——既然宴席上本就该坐满罪人与闲杂人等，裁判所赢走了卷宗上的名义，画家守住了整座视觉宇宙。</p>
+<div class="card-foot">
+<p class="links"><a href="https://publicdomainreview.org/essay/veroneses-dogs/">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-002-11" data-quadrant="Q4">
+<div class="item-tag">11 / Q4 · 艺术、审美、象征、宗教与生活世界</div>
+<h3>中世纪的知识分子，早在七百年前就在寻找人工智能</h3>
+<p class="meta">Anne Lawrence-Mathers · The Public Domain Review · 原刊记录 2026-07-29 · Artificial Intelligence: Ars Notoria and the Promise of Instant Knowledge</p>
+<p class="signal">早在硅谷承诺用大模型瞬间赋予人类全知之前，中世纪大学里就秘密流传着名为《显明之艺（Ars Notoria）》的魔法抄本。它宣称只要按月相周期凝视复杂迷宫般的几何“圣像”并念诵拉丁、希腊与希伯来语祷词，就能绕过多年苦读直接获得记忆力、雄辩与七艺知识。尽管阿奎那在《神学大全》中点名谴责其涉嫌招鬼，它仍以数十种抄本秘密流传——捷径的诱惑从未真正消失。</p>
+<div class="card-foot">
+<p class="links"><a href="https://publicdomainreview.org/essay/ars-notoria/">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-002-12" data-quadrant="Q4">
+<div class="item-tag">12 / Q4 · 艺术、审美、象征、宗教与生活世界</div>
+<h3>不是人类发明了艺术，而是艺术发明了人类</h3>
+<p class="meta">J. F. Martel · Aeon · 原刊记录 2026-07-30 · Humans Did Not Invent Art. It Was the Other Way Around</p>
+<p class="signal">我们习惯把艺术当成人类演化出高等智慧后的副产品，但 J. F. Martel 结合史前洞穴壁画（早期几乎只画动物、极少画人）与王尔德“伦敦的雾直到印象派画出来才被看见”的洞见，提出相反命题：正是世世代代毫无实用目的的图像制作与游戏冲动，首先重塑了人类的感知与心灵，把我们从纯功利性的“手段—目的”思维里拉了出来，教会人类如何看见真实世界。</p>
+<div class="card-foot">
+<p class="links"><a href="https://aeon.co/essays/humans-did-not-invent-art-it-was-the-other-way-around">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li></ol>
+</section>
+<section class="issue" id="gw-001" data-date="2026-12-04">
+<div class="issue-head"><div class="issue-title-group"><span class="date">2026-12-04</span><h2>创刊试读 · No.001</h2></div><span class="count">已归档 · 13 条</span></div>
+<div class="issue-info">同日两期，保留原刊标注。原刊与 No.002 同标 12 月 4 日。#02 的作者与原文链接待补。 · <a href="https://app.notion.com/p/The-Marginalia-42d00dc3b32f80bbbdb3d946019223e7#42d00dc3b32f8003a227fe7ed0df310a">查阅本期记录</a></div>
+<ol class="entries"><li id="gw-001-01" data-quadrant="Q1">
+<div class="item-tag">01 / Q1 · 资本、商业、经济与物质文明</div>
+<h3>超市真正发明的，是让消费者替商家工作</h3>
+<p class="meta">Virginia Postrel · Works in Progress · 原刊记录 2026-11-30 · The invention of the supermarket</p>
+<p class="signal">20 世纪初的传统杂货店由店员站在柜台后逐一取货、称重并介绍商品，人力成本极高且效率受限。1916 年 Piggly Wiggly 等自选商店通过开放货架、统一包装与清晰标价，把拣货和比价的劳动转移给顾客自己，看似“冷漠无人情”，实则大幅压低了流通加价；更意外的是，在种族隔离的美国南方，自助排队还阴差阳错地让黑人顾客不必再等所有白人买完才被服务，获得了相对平等的购物秩序。</p>
+<div class="card-foot">
+<p class="links"><a href="https://www.worksinprogress.news/p/the-invention-of-the-supermarket">原文</a> · 文章日期沿用简报标注</p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-001-02" data-quadrant="Q1">
+<div class="item-tag">02 / Q1 · 资本、商业、经济与物质文明</div>
+<h3>艺术品拍卖的价格，未必是自由竞争的价格</h3>
+<p class="meta">作者未恢复 · The Art Newspaper · 原刊记录 2026-11-18 · 佳士得二十世纪艺术品拍卖案例</p>
+<p class="signal">高端艺术品拍场上看似激烈的举牌竞价，往往在开槌前就已经被“第三方担保（Third-Party Guarantee）”锁定了底价与收益结构。文章拆解佳士得二十世纪艺术品夜拍案例，指出外部担保人提前承诺以固定价格兜底拍品，作为回报可分走部分超额溢价或佣金；这种金融化对冲虽然降低了委托人的流拍风险，却也让最终落槌价不再纯粹反映现场买家的自由竞价。</p>
+<div class="card-foot">
+<p class="links">原文链接待补</p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-001-03" data-quadrant="Q2">
+<div class="item-tag">03 / Q2 · 科学、技术、心理与认识论</div>
+<h3>【认知对位】科学史被过度浪漫化了：伟大发现并非总是源于偶然</h3>
+<p class="meta">Saloni Dattani · Works in Progress · 原刊记录 2026-11-16 · Science isn&#39;t a series of lucky accidents</p>
+<p class="signal">“弗莱明开窗飘进青霉孢子”“巴斯德把鸡霍乱菌液放过期”这类晚宴故事，把科学突破过度简化成了撞大运。文章回溯原始实验记录与学者竞争史——例如伦琴发现 X 射线前其实长期借鉴了勒纳德的阴极射线管与方法，且两人在荣誉归属上争执多年——指出所谓“偶然”，往往只发生在长期深耕同一问题、具备识别异常能力的实验室里，背后是繁琐枯燥的积累与同行博弈。</p>
+<div class="card-foot">
+<p class="links"><a href="https://worksinprogress.co/issue/accidental-discoveries/">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-001-04" data-quadrant="Q2">
+<div class="item-tag">04 / Q2 · 科学、技术、心理与认识论</div>
+<h3>AI 绘图真正有价值的方向，可能不是生成图片，而是生成图片的语法</h3>
+<p class="meta">Simon Willison · 个人博客 · 原刊记录 2026-11-28 · Code-driven AI illustrations are more useful than images from dedicated image models</p>
+<p class="signal">像素级 AI 生图模型虽然画风华丽，但一旦需要修改文字拼写、微调比例或替换配色就几乎无从下手。Simon Willison 通过让大语言模型直接输出可编程的 SVG 矢量代码来制作信息图与活动海报，证明“代码驱动绘图”的真正优势在于结构透明：每一个图形、字体、坐标和图层都可以像软件一样被精确审阅与二次编辑，工程可用性远高于黑盒像素图。</p>
+<div class="card-foot">
+<p class="links"><a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-001-05" data-quadrant="Q2">
+<div class="item-tag">05 / Q2 · 科学、技术、心理与认识论</div>
+<h3>精神疾病的表现形式，可能也是一种文化产物</h3>
+<p class="meta">Alexander Pereira · Aeon · 原刊记录 2026-11-24 · Are mental illnesses universal, or are they culturally specific?</p>
+<p class="signal">现代精神医学常假定抑郁症、进食障碍是放之四海皆准的生理疾病，但跨文化临床观察却呈现另一番图景：例如中国患者的抑郁更常表现为疲乏、疼痛等躯体化症状，而西方患者更突出自责与低自尊；香港 1990 年代之前的厌食症患者也极少出现西方常见的“怕胖”恐惧。文章追问：文化究竟只是给同一种痛苦换了套描述词汇，还是直接参与塑造了心理痛苦的内部生成机制？</p>
+<div class="card-foot">
+<p class="links"><a href="https://aeon.co/essays/are-mental-illnesses-universal-or-are-they-culturally-specific">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-001-06" data-quadrant="Q3">
+<div class="item-tag">06 / Q3 · 社会、权力、历史与思想文明</div>
+<h3>【认知对位】摧毁苏联的，恰恰可能是共产党人对共产主义的信仰</h3>
+<p class="meta">Stephen Kotkin · Works in Progress · 原刊记录 2026-11-06 · Communism Killed the Soviet Union</p>
+<p class="signal">流行叙事常把苏联解体归因于 1980 年代油价暴跌或军备竞赛拖垮经济，但历史学家 Stephen Kotkin 指出，苏联其实熬过了更严重的物质匮乏。真正致命的是戈尔巴乔夫等改革派真心相信“回到列宁主义初心”能挽救制度，结果主动放松了党的政治垄断、开放舆论与选举空间；一旦高度集权的体制失去强制垄断权，原本依赖权力维系的经济与联盟结构便迅速坍塌。</p>
+<div class="card-foot">
+<p class="links"><a href="https://worksinprogress.co/issue/soviet-disunion/">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-001-07" data-quadrant="Q3">
+<div class="item-tag">07 / Q3 · 社会、权力、历史与思想文明</div>
+<h3>叔本华的思想卖不出去，直到世界终于学会如何阅读叔本华</h3>
+<p class="meta">David Bather Woods · Aeon · 原刊记录 2026-11-30 · Striving blind and raw</p>
+<p class="signal">1818 年《作为意志和表象的世界》初版时几乎无人问津，绝大多数印本最终被当成废纸处理，叔本华在柏林大学开课也故意挑黑格尔的同一时段而门可罗雀。文章追踪他如何凭借清晰锐利的散文风格、孤傲的局外人姿态以及晚年《附录与补遗》的畅销，苦等三十余年才等来从莱比锡到都柏林的读者群——并非他迎合了时代，而是时代幻灭后终于需要他的悲观哲学。</p>
+<div class="card-foot">
+<p class="links"><a href="https://aeon.co/essays/reading-schopenhauers-the-world-as-will-and-representation">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-001-08" data-quadrant="Q3">
+<div class="item-tag">08 / Q3 · 社会、权力、历史与思想文明</div>
+<h3>印度博物馆里供奉的历史，原来曾经是银行赠送的挂历</h3>
+<p class="meta">Deepti Mulgund · The India Forum · 原刊记录 2026-11-23 · Museums In Service of ‘Authentic’ Pasts</p>
+<p class="signal">德里建于 2001 年的 Bhai Mati Das 博物馆里没有古老文物，墙上挂着的 169 幅“历史画”其实是旁遮普与信德银行自 1974 年起委托绘制、用来印制免费挂历的商业插画。作者借这部新书评析，揭示了现代写实主义画作如何在脱离与历史人物的直接物质关联后，经由博物馆陈列获得了“准神圣”与“历史证据”的地位，折射出社群建构可用过去的视觉机制。</p>
+<div class="card-foot">
+<p class="links"><a href="https://www.theindiaforum.in/book-reviews/museums-service-authentic-pasts">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-001-09" data-quadrant="Q3">
+<div class="item-tag">09 / Q3 · 社会、权力、历史与思想文明</div>
+<h3>1854年，雅典的教堂钟楼们为俄罗斯吵了一架</h3>
+<p class="meta">Nikos Magouliotis · The Public Domain Review · 原刊记录 2026-11-24 · Bickering Buildings: A Dialogue Between the Churches of Athens in 1854</p>
+<p class="signal">1854 年克里米亚战争前夕，希腊报刊上出现了一篇匿名讽刺对话：雅典城里新旧几座教堂开口吵起架来，彼此指责对方的建筑样式究竟是“纯粹拜占庭正统”“东方异质残留”还是“西方新古典附庸”。建筑史家 Nikos Magouliotis 借这则“会说话的建筑”寓言，还原了刚独立的希腊如何把地缘政治站队、宗教认同与“文化遗产”焦虑全部投射在砖石立面之上。</p>
+<div class="card-foot">
+<p class="links"><a href="https://publicdomainreview.org/essay/bickering-buildings/">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-001-10" data-quadrant="Q4">
+<div class="item-tag">10 / Q4 · 艺术、审美、象征、宗教与生活世界</div>
+<h3>【认知对位】建筑审美可能没有专家们宣称的那么主观</h3>
+<p class="meta">Robert Kwolek · Works in Progress · 原刊记录 2026-09-11 · Do people prefer traditional architecture?</p>
+<p class="signal">建筑学院与评论界常认为“美在观者眼中”，大众对现代主义玻璃盒子的抵触只是审美教育不足。但文章汇总了美、英及北欧多项跨国大规模民调，显示约七成以上受访者稳定偏好传统街区与古典立面；同时作者也保持审慎，指出部分调查由传统建筑倡议团体出资、图片取样角度未必中立，但即便扣除偏差，大众与专业评审之间的审美鸿沟依然真实且巨大。</p>
+<div class="card-foot">
+<p class="links"><a href="https://worksinprogress.co/issue/do-people-prefer-traditional-architecture/">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-001-11" data-quadrant="Q4">
+<div class="item-tag">11 / Q4 · 艺术、审美、象征、宗教与生活世界</div>
+<h3>文艺复兴并不只有天使、圣母与理想人体</h3>
+<p class="meta">Miya Tokumitsu · The Public Domain Review · 原刊记录 2026-11-11 · Soldiers of Misfortune: The Drawings of Urs Graf the Elder</p>
+<p class="signal">提起文艺复兴，人们总会想到圣母与黄金比例，但活跃于巴塞尔的金匠兼画家老乌尔斯·格拉夫（Urs Graf the Elder）却是一个亲身入伍打仗、屡屡因暴力斗殴被捕的瑞士雇佣兵。他在钢笔素描里画下浮夸羽饰的雇佣兵、残缺的战地尸首、随军妓女与狞笑的魔鬼，用近乎挑衅的笔触戳破了早期现代职业战争的虚荣与残酷。</p>
+<div class="card-foot">
+<p class="links"><a href="https://publicdomainreview.org/essay/soldiers-of-misfortune/">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-001-12" data-quadrant="Q4">
+<div class="item-tag">12 / Q4 · 艺术、审美、象征、宗教与生活世界</div>
+<h3>为什么大阪与香港的普通街道，也能拥有古老欧洲城市的魅力？</h3>
+<p class="meta">Samuel Hughes、Phoebe Arslanagic-Little · Works in Progress · 原刊记录 2026-11-03 · The Forgotten Formula for Lovable Cities</p>
+<p class="signal">为什么人们一走进中世纪欧洲老城或大阪、香港的某些窄巷，就会本能地觉得舒适迷人，而站在宽阔宏伟的现代规划大道上却倍感疏离？作者重访 19 世纪奥地利建筑师卡米洛·西特（Camillo Sitte）的理论，指出决定街区亲密感的不是单栋建筑有多昂贵，而是“围合感”、恰当的街道高宽比、曲折遮挡的视线终点，以及不断给人带来局部新发现的尺度节奏。</p>
+<div class="card-foot">
+<p class="links"><a href="https://worksinprogress.co/issue/the-forgotten-formula-for-lovable-cities/">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li>
+<li id="gw-001-13" data-quadrant="Q4">
+<div class="item-tag">13 / Q4 · 艺术、审美、象征、宗教与生活世界</div>
+<h3>当洪水还是上帝寄给人间的信件</h3>
+<p class="meta">Erik Crnkovich · The Public Domain Review · 原刊记录 2026-10-28 · Wonderful Weather: Floods and Foreboding in 17th-Century Britain</p>
+<p class="signal">1607 年 1 月，一场突如其来的风暴潮淹没了英国布里斯托尔海峡沿岸约 518 平方公里的农田与村镇。彼时伦敦蓬勃兴起的廉价小册子印刷业迅速把这场天灾包装成神学新闻：小册子作者威廉·琼斯先用极富戏剧感的笔法描写农夫牧羊的日常如何在瞬间被“水山”吞噬，再长篇大论地把洪水解释为上帝因世人堕落或天主教阴谋而降下的惩戒——灾难于是成了印刷市场与道德规训的合谋。</p>
+<div class="card-foot">
+<p class="links"><a href="https://publicdomainreview.org/essay/wonderful-weather/">原文</a></p>
+<div class="reader" hidden><label>阅读 <select aria-label="阅读状态"><option value="">未读</option><option value="read">已读</option><option value="deep">深挖</option></select></label><label><input type="checkbox" aria-label="收藏"> 收藏</label></div>
+</div>
+</li></ol>
+</section>
+</main>
+<footer><a href="https://github.com/AstraXPro/Arthur-Arthur/blob/main/signal_desk/index.md">GitHub 目录</a> · 阅读状态和收藏保存在本地浏览器。</footer>
+</div>
+<script>
+  const get = id => document.getElementById(id);
+  const issues = Array.from(document.querySelectorAll('.issue'), element => ({
+    element,
+    title: element.querySelector('.issue-head').textContent,
+    items: Array.from(element.querySelectorAll('li'), row => ({
+      row,
+      text: Array.from(row.querySelectorAll('h3, .meta, .signal'), item => item.textContent).join(' '),
+      read: row.querySelector('select'),
+      star: row.querySelector('input'),
+    })),
+  }));
+  const key = 'marginalia-reading-v1';
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(key) || '{}') || {};
+    localStorage.setItem(key, JSON.stringify(saved));
+  } catch {
+    get('storage').hidden = false;
+  }
+  function save(item) {
+    saved[item.row.id] = {read:item.read.value, star:item.star.checked};
+    try { localStorage.setItem(key, JSON.stringify(saved)); }
+    catch { get('storage').hidden = false; }
+    filter();
+  }
+  for (const {items} of issues) for (const item of items) {
+    item.read.value = saved[item.row.id]?.read || '';
+    item.star.checked = saved[item.row.id]?.star === true;
+    item.read.addEventListener('change', () => save(item));
+    item.star.addEventListener('change', () => save(item));
+  }
+  document.querySelectorAll('.reader').forEach(element => { element.hidden = false; });
+  const dates = new Set(issues.map(issue => issue.element.dataset.date).filter(Boolean));
+  for (const date of dates) get('date').add(new Option(date, date));
+  if (issues.some(issue => !issue.element.dataset.date)) get('date').add(new Option('日期未确认', 'unknown'));
+  const normalize = value => value.normalize('NFKC').toLowerCase();
+  function filter() {
+    const query = normalize(get('search').value.trim()).split(/\s+/).filter(Boolean);
+    const quadrant = get('quadrant').value;
+    const reading = get('reading').value;
+    const date = get('date').value;
+    let visibleIssues = 0, visibleArticles = 0;
+    for (const issue of issues) {
+      let matches = 0;
+      for (const item of issue.items) {
+        const state = item.read.value || 'unread';
+        item.row.hidden = !(query.every(term => normalize(item.text + ' ' + issue.title).includes(term))
+          && (!quadrant || item.row.dataset.quadrant === quadrant)
+          && (reading === 'all' || (reading === 'star' ? item.star.checked : reading === state)));
+        if (!item.row.hidden) matches++;
+      }
+      const dateMatches = !date || (issue.element.dataset.date || 'unknown') === date;
+      issue.element.hidden = !(dateMatches && (matches || (!issue.items.length && !quadrant && reading === 'all'
+        && query.every(term => normalize(issue.title + ' ' + issue.element.querySelector('.issue-info').textContent).includes(term)))));
+      if (issue.element.hidden) continue;
+      visibleIssues++;
+      visibleArticles += matches;
+    }
+    get('feedback').textContent = visibleIssues ? visibleIssues + ' 期 · ' + visibleArticles + ' 条'
+      : date && !dates.has(date) && date !== 'unknown' ? date + ' 暂无归档记录。' : '没有符合条件的条目。';
+  }
+  function reset() {
+    get('search').value = '';
+    get('quadrant').value = '';
+    get('reading').value = 'all';
+    get('date').value = '';
+    filter();
+  }
+  function jump(value) {
+    reset();
+    const dateMenu = get('date');
+    dateMenu.querySelector('option[data-temporary]')?.remove();
+    if (!dates.has(value)) {
+      const option = new Option(value, value);
+      option.dataset.temporary = 'true';
+      dateMenu.add(option);
+    }
+    dateMenu.value = value;
+    filter();
+  }
+  function shanghaiDate(offset) {
+    const formatter = new Intl.DateTimeFormat('sv-SE', { timeZone:'Asia/Shanghai', year:'numeric', month:'2-digit', day:'2-digit' });
+    return formatter.format(new Date(Date.now() + offset * 86400000));
+  }
+  get('search').addEventListener('input', filter);
+  for (const id of ['quadrant', 'reading', 'date']) get(id).addEventListener('change', filter);
+  get('today').addEventListener('click', () => jump(shanghaiDate(0)));
+  get('yesterday').addEventListener('click', () => jump(shanghaiDate(-1)));
+  get('reset').addEventListener('click', reset);
+  function openAnchor() {
+    const id = location.hash.slice(1);
+    if (!/^[a-z0-9-]+$/.test(id)) return;
+    const target = get(id);
+    if (!target) return;
+    if (target.hidden || target.closest('.issue')?.hidden) reset();
+    target.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openAnchor);
+  document.querySelector('.toolbar').hidden = false;
+  filter();
+  openAnchor();
+</script>
+</body>
+</html>
