@@ -59,28 +59,38 @@ for(const car of $$('[data-carousel]')){
  thumbs.forEach(t=>t.onclick=()=>go(Number(t.dataset.go)));
 }
 
-// In-page zoomable lightbox for article plates & carousel slides (never jumps away)
+// In-page full-viewport zoomable lightbox for article plates & carousel slides
 const zbox=$('#zoombox');
 if(zbox){
  const triggers=$$('.img-zoom');
  const zImg=$('#z-img'),zStage=$('#z-stage'),zPct=$('#z-pct');
  const zTitle=$('#z-title'),zCredit=$('#z-credit'),zCap=$('#z-cap'),zCab=$('#z-cab');
- const zPrev=$('#z-prev'),zNext=$('#z-next');
- let idx=0,scale=1,baseW=0;
- function applyScale(s){
-  scale=Math.max(0.5,Math.min(3,Math.round(s*100)/100));
+ const zPrev=$('#z-prev'),zNext=$('#z-next'),zFs=$('#z-fs');
+ let idx=0,scale=1,baseW=0,dragged=false,isDown=false,startX=0,startY=0,scrollL=0,scrollT=0;
+ function applyScale(s,focusX,focusY){
+  const prevScale=scale;
+  scale=Math.max(0.5,Math.min(3.5,Math.round(s*100)/100));
   zPct.textContent=Math.round(scale*100)+'%';
   if(scale>1.01){
+   const w=baseW||zImg.clientWidth||zImg.naturalWidth||900;
    zStage.classList.add('zoomed');
-   const w=baseW||zImg.naturalWidth||900;
    zImg.style.width=Math.round(w*scale)+'px';
+   if(typeof focusX==='number'&&typeof focusY==='number'){
+    const ratio=scale/prevScale;
+    const rect=zStage.getBoundingClientRect();
+    const cx=focusX-rect.left+zStage.scrollLeft;
+    const cy=focusY-rect.top+zStage.scrollTop;
+    zStage.scrollLeft=Math.max(0,cx*ratio-(focusX-rect.left));
+    zStage.scrollTop=Math.max(0,cy*ratio-(focusY-rect.top));
+   }
   }else if(scale<0.99){
-   zStage.classList.remove('zoomed');
    const w=baseW||zImg.clientWidth||900;
+   zStage.classList.remove('zoomed');
    zImg.style.width=Math.round(w*scale)+'px';
   }else{
    zStage.classList.remove('zoomed');
    zImg.style.width='';
+   zStage.scrollTop=0;zStage.scrollLeft=0;
   }
  }
  function openAt(i){
@@ -88,7 +98,7 @@ if(zbox){
   const b=triggers[idx];
   const d=b.dataset;
   scale=1;baseW=0;
-  zStage.classList.remove('zoomed');
+  zStage.classList.remove('zoomed','dragging');
   zImg.style.width='';
   zPct.textContent='100%';
   zImg.onload=()=>{baseW=zImg.clientWidth||zImg.naturalWidth};
@@ -103,24 +113,54 @@ if(zbox){
   zStage.scrollTop=0;zStage.scrollLeft=0;
  }
  triggers.forEach((b,i)=>b.onclick=()=>openAt(i));
- $('#z-in').onclick=()=>applyScale(scale+0.25);
- $('#z-out').onclick=()=>applyScale(scale-0.25);
+ $('#z-in').onclick=()=>applyScale(scale+0.35);
+ $('#z-out').onclick=()=>applyScale(scale-0.35);
  $('#z-reset').onclick=()=>applyScale(1);
  zPrev.onclick=()=>openAt(idx-1);
  zNext.onclick=()=>openAt(idx+1);
- $('#z-close').onclick=()=>zbox.close();
- zImg.onclick=()=>applyScale(scale>1.05?1:1.8);
+ $('#z-close').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});zbox.close()};
+ if(zFs){
+  zFs.onclick=()=>{
+   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+   else if(zbox.requestFullscreen)zbox.requestFullscreen().catch(()=>{});
+  };
+  document.addEventListener('fullscreenchange',()=>{
+   zFs.textContent=document.fullscreenElement?'退出全屏':'全屏';
+  });
+ }
+ // Drag-to-pan when zoomed; short click toggles 100% <-> 200% centered on click point
+ zStage.addEventListener('mousedown',ev=>{
+  if(ev.button!==0||scale<=1.01)return;
+  isDown=true;dragged=false;
+  startX=ev.clientX;startY=ev.clientY;
+  scrollL=zStage.scrollLeft;scrollT=zStage.scrollTop;
+  zStage.classList.add('dragging');
+ });
+ addEventListener('mousemove',ev=>{
+  if(!isDown)return;
+  const dx=ev.clientX-startX,dy=ev.clientY-startY;
+  if(Math.abs(dx)>4||Math.abs(dy)>4)dragged=true;
+  if(dragged){zStage.scrollLeft=scrollL-dx;zStage.scrollTop=scrollT-dy}
+ });
+ addEventListener('mouseup',()=>{
+  if(!isDown)return;
+  isDown=false;zStage.classList.remove('dragging');
+ });
+ zImg.onclick=ev=>{
+  if(dragged){dragged=false;return}
+  if(scale>1.05)applyScale(1);
+  else applyScale(2,ev.clientX,ev.clientY);
+ };
+ // Only Ctrl+wheel zooms; normal mousewheel/trackpad scrolls & pans the enlarged image naturally!
  zStage.addEventListener('wheel',ev=>{
-  if(!ev.ctrlKey&&Math.abs(ev.deltaY)<4)return;
-  if(ev.ctrlKey||scale>1.01){
-   ev.preventDefault();
-   applyScale(scale+(ev.deltaY<0?0.2:-0.2));
-  }
+  if(!ev.ctrlKey)return;
+  ev.preventDefault();
+  applyScale(scale+(ev.deltaY<0?0.25:-0.25),ev.clientX,ev.clientY);
  },{passive:false});
- zbox.onclick=ev=>{if(ev.target===zbox)zbox.close()};
+ zbox.onclose=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
  zbox.onkeydown=ev=>{
-  if(ev.key==='+'||ev.key==='='){ev.preventDefault();applyScale(scale+0.25)}
-  if(ev.key==='-'){ev.preventDefault();applyScale(scale-0.25)}
+  if(ev.key==='+'||ev.key==='='){ev.preventDefault();applyScale(scale+0.35)}
+  if(ev.key==='-'){ev.preventDefault();applyScale(scale-0.35)}
   if(ev.key==='0'){ev.preventDefault();applyScale(1)}
   if(ev.key==='ArrowRight'&&triggers.length>1){ev.preventDefault();openAt(idx+1)}
   if(ev.key==='ArrowLeft'&&triggers.length>1){ev.preventDefault();openAt(idx-1)}
