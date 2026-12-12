@@ -200,3 +200,47 @@ footer{margin:clamp(72px,8vw,155px) auto 2em;color:var(--ink)}
 @media(max-width:680px){.feature figcaption{font-size:12px}.feature figcaption span{max-width:80%}.entry .tag{font-size:12px}}
 @media(max-width:540px){.feature figcaption i{display:none}.feature figcaption span{text-indent:-1em}.feature figcaption{padding-left:1em}}
 @media(max-width:370px){.feature figcaption span{text-wrap:balance}}
+/* Palimpsest & Scalpel: masthead tuning, strict image-only zoom hitbox, carousel & in-page zoombox */
+.name{font-size:clamp(46px,5.1vw,106px);letter-spacing:-.035em}
+.essay-wall{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:1920px){.essay-wall{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1070px){.essay-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.name{font-size:7.6vw}.essay-wall{grid-template-columns:1fr}}
+.img-zoom{display:inline-block;width:auto;max-width:100%;min-height:0;padding:0;margin:0;border:0;background:transparent;cursor:zoom-in;line-height:0;vertical-align:top}
+.img-zoom:hover img{opacity:.95}
+.img-zoom img{display:block;width:auto;max-width:100%;height:auto;max-height:78vh;object-fit:contain;margin:0}
+.fig-head{display:block;color:var(--ink);font-weight:550;margin-bottom:.3em}
+.carousel{margin:2.8em auto;max-width:1280px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:1.2em 0 1.4em;background:rgba(255,255,255,.22)}
+.c-bar{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:0 .4em .9em;border-bottom:1px solid var(--line);margin-bottom:1.2em}
+.c-title{font-size:clamp(14px,.98vw,18px);font-weight:650;color:var(--ink);letter-spacing:.04em}
+.c-ctrl{display:flex;align-items:center;gap:.8em;font-size:clamp(13px,.94vw,17px);color:var(--ink)}
+.c-ctrl button{min-height:32px;padding:.15em .6em;border:1px solid var(--line);color:var(--ink)}
+.c-ctrl button:hover{border-color:var(--rust);color:var(--rust)}
+.c-count{font-variant-numeric:tabular-nums;color:var(--muted);min-width:3.2em;text-align:center}
+.slide-frame{text-align:center}
+.slide-frame .img-zoom img{max-height:68vh}
+.slide-cap{margin:1em auto 0;max-width:46em;text-align:left;padding:0 .5em}
+.slide-cap p{margin:.35em 0 0;color:var(--type);line-height:1.85;font-size:clamp(14px,.98vw,17px)}
+.c-thumbs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:1.15em;padding:0 .5em}
+.c-thumb{width:76px;height:56px;min-height:0;padding:2px;border:2px solid transparent;opacity:.62;overflow:hidden;transition:opacity .15s,border-color .15s}
+.c-thumb:hover,.c-thumb[aria-pressed=true]{opacity:1;border-color:var(--rust);box-shadow:none}
+.c-thumb img{width:100%;height:100%;object-fit:cover}
+dialog.zoombox{width:min(96vw,1760px);max-height:95dvh;display:none;flex-direction:column;background:var(--paper);color:var(--ink)}
+dialog.zoombox[open]{display:flex}
+.zoombox .dialogbar{flex:none;flex-wrap:wrap;gap:.9em 1.4em;padding:.6em 0}
+.zoom-ctrls,.zoom-nav{display:flex;align-items:center;gap:.7em}
+.zoom-ctrls button,.zoom-nav button{min-height:34px;padding:.15em .55em;border:1px solid var(--line);font-size:.9em}
+.zoom-ctrls button:hover,.zoom-nav button:hover{border-color:var(--rust);color:var(--rust)}
+#z-pct{min-width:3.6em;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9em}
+#z-cab{margin-left:auto;font-size:.88em}
+#z-close{font-size:1.85em;line-height:1;min-height:34px;padding:0 .2em}
+.zoom-stage{flex:1;min-height:40vh;overflow:auto;display:grid;place-items:center;padding:1.2em;background:rgba(38,61,53,.05);cursor:zoom-in}
+.zoom-stage.zoomed{display:block;text-align:center;cursor:zoom-out}
+#z-img{width:auto;max-width:100%;max-height:70dvh;object-fit:contain;margin:auto;transition:width .12s ease}
+.zoom-stage.zoomed #z-img{max-width:none;max-height:none}
+.zoom-meta{flex:none;padding:.85em 3% 1.1em;border-top:1px solid var(--line);background:var(--paper)}
+.zoom-meta strong{display:block;font-size:1em;color:var(--ink)}
+.zoom-meta small{margin-top:.15em}
+.zoom-meta p{margin:.45em 0 0;font-size:.9em;line-height:1.75;color:var(--type);max-width:72em}
+@media(max-width:680px){.c-bar{flex-direction:column;align-items:flex-start}.c-thumb{width:60px;height:46px}#z-cab{margin-left:0}}
+

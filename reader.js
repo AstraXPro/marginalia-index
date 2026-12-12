@@ -41,7 +41,94 @@ if(progress){
  const update=()=>{progress.value=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)};
  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
 }
-const dialog=$('dialog');
+
+// Multi-image carousels inside essays
+for(const car of $$('[data-carousel]')){
+ const slides=[...car.querySelectorAll('.slide')];
+ const thumbs=[...car.querySelectorAll('.c-thumb')];
+ const count=car.querySelector('.c-count');
+ let cur=0;
+ const go=n=>{
+  cur=(n+slides.length)%slides.length;
+  slides.forEach((s,i)=>s.hidden=i!==cur);
+  thumbs.forEach((t,i)=>t.setAttribute('aria-pressed',i===cur));
+  if(count)count.textContent=(cur+1)+' / '+slides.length;
+ };
+ car.querySelector('.c-prev').onclick=()=>go(cur-1);
+ car.querySelector('.c-next').onclick=()=>go(cur+1);
+ thumbs.forEach(t=>t.onclick=()=>go(Number(t.dataset.go)));
+}
+
+// In-page zoomable lightbox for article plates & carousel slides (never jumps away)
+const zbox=$('#zoombox');
+if(zbox){
+ const triggers=$$('.img-zoom');
+ const zImg=$('#z-img'),zStage=$('#z-stage'),zPct=$('#z-pct');
+ const zTitle=$('#z-title'),zCredit=$('#z-credit'),zCap=$('#z-cap'),zCab=$('#z-cab');
+ const zPrev=$('#z-prev'),zNext=$('#z-next');
+ let idx=0,scale=1,baseW=0;
+ function applyScale(s){
+  scale=Math.max(0.5,Math.min(3,Math.round(s*100)/100));
+  zPct.textContent=Math.round(scale*100)+'%';
+  if(scale>1.01){
+   zStage.classList.add('zoomed');
+   const w=baseW||zImg.naturalWidth||900;
+   zImg.style.width=Math.round(w*scale)+'px';
+  }else if(scale<0.99){
+   zStage.classList.remove('zoomed');
+   const w=baseW||zImg.clientWidth||900;
+   zImg.style.width=Math.round(w*scale)+'px';
+  }else{
+   zStage.classList.remove('zoomed');
+   zImg.style.width='';
+  }
+ }
+ function openAt(i){
+  idx=(i+triggers.length)%triggers.length;
+  const b=triggers[idx];
+  const d=b.dataset;
+  scale=1;baseW=0;
+  zStage.classList.remove('zoomed');
+  zImg.style.width='';
+  zPct.textContent='100%';
+  zImg.onload=()=>{baseW=zImg.clientWidth||zImg.naturalWidth};
+  zImg.src=d.full;
+  zImg.alt=d.title||'';
+  zTitle.textContent=d.title||'';
+  zCredit.textContent=d.credit||'';
+  zCap.textContent=d.caption||'';
+  if(d.cabinet){zCab.href=d.cabinet;zCab.hidden=false}else{zCab.hidden=true}
+  zPrev.hidden=zNext.hidden=triggers.length<2;
+  if(!zbox.open)zbox.showModal();
+  zStage.scrollTop=0;zStage.scrollLeft=0;
+ }
+ triggers.forEach((b,i)=>b.onclick=()=>openAt(i));
+ $('#z-in').onclick=()=>applyScale(scale+0.25);
+ $('#z-out').onclick=()=>applyScale(scale-0.25);
+ $('#z-reset').onclick=()=>applyScale(1);
+ zPrev.onclick=()=>openAt(idx-1);
+ zNext.onclick=()=>openAt(idx+1);
+ $('#z-close').onclick=()=>zbox.close();
+ zImg.onclick=()=>applyScale(scale>1.05?1:1.8);
+ zStage.addEventListener('wheel',ev=>{
+  if(!ev.ctrlKey&&Math.abs(ev.deltaY)<4)return;
+  if(ev.ctrlKey||scale>1.01){
+   ev.preventDefault();
+   applyScale(scale+(ev.deltaY<0?0.2:-0.2));
+  }
+ },{passive:false});
+ zbox.onclick=ev=>{if(ev.target===zbox)zbox.close()};
+ zbox.onkeydown=ev=>{
+  if(ev.key==='+'||ev.key==='='){ev.preventDefault();applyScale(scale+0.25)}
+  if(ev.key==='-'){ev.preventDefault();applyScale(scale-0.25)}
+  if(ev.key==='0'){ev.preventDefault();applyScale(1)}
+  if(ev.key==='ArrowRight'&&triggers.length>1){ev.preventDefault();openAt(idx+1)}
+  if(ev.key==='ArrowLeft'&&triggers.length>1){ev.preventDefault();openAt(idx-1)}
+ };
+}
+
+// Cabinet (Wunderkammer) gallery dialog
+const dialog=$('dialog:not(#zoombox)');
 if(!dialog)return;
 const tiles=$$('.tile'),viewer=$('#viewer'),kinds=$$('[data-kind]');
 let active,prior;
