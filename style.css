@@ -40,7 +40,8 @@ nav>a,.feature figcaption a{gap:.48em}
 nav [aria-current]:after{content:'';position:absolute;bottom:-1px;left:0;right:.08em;height:3px;background:var(--rust)}
 nav .wander{color:var(--rust)}
 .feature,.spread{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);align-items:center;gap:4%;margin:clamp(28px,2.8vw,60px) 0 0}
-.front img{aspect-ratio:1.77;object-position:50% 100%}
+.front img{aspect-ratio:1.77;object-position:50% 42%}
+.front img[src*="levi"]{object-position:50% 100%}
 .feature figcaption,.footline{justify-content:space-between}
 .feature figcaption{padding:.62em 0 0;gap:.6em}
 .feature figcaption a{display:flex;align-items:center;white-space:nowrap}
