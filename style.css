@@ -248,4 +248,17 @@ dialog.zoombox[open]{display:flex}
 .z-hint{margin-top:1.6em;padding-top:.9em;border-top:1px solid var(--line);font-size:.78em;color:var(--muted)}
 @media(max-width:899px){.zoom-body{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.zoom-meta{max-height:34dvh;border-left:0;border-top:1px solid var(--line);padding:1em 4%;justify-content:flex-start}#z-img{max-height:56dvh}}
 @media(max-width:680px){.c-bar{flex-direction:column;align-items:flex-start}.c-thumb{width:60px;height:46px}#z-fs{margin-left:0}}
+.foreword{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.32fr);gap:clamp(28px,4vw,72px);align-items:center;padding:clamp(22px,2.8vw,46px) 0 clamp(32px,3.6vw,58px);margin-bottom:clamp(26px,3vw,52px);border-bottom:1px solid var(--line)}
+.foreword-art{text-align:center}
+.foreword-art .img-zoom img{mix-blend-mode:multiply;max-height:54vh;width:auto;max-width:100%}
+.foreword-art figcaption{margin-top:.85em;font-size:.86em;color:var(--muted);line-height:1.65;text-align:center}
+.foreword-art figcaption i{color:var(--rust)}
+.foreword-text .rubric{margin-bottom:.5em}
+.foreword-text h2{font-size:clamp(26px,2.2vw,44px);line-height:1.32;letter-spacing:.04em;color:var(--ink);margin:0 0 .22em}
+.foreword-text .foreword-en{display:block;color:var(--rust);font-size:clamp(19px,1.45vw,28px);margin-bottom:1.05em}
+.foreword-text p{font-size:clamp(15px,1.06vw,19px);line-height:1.95;color:var(--type);margin:0 0 .95em;text-align:justify}
+.foreword-text p strong{color:var(--ink)}
+.foreword-sign{margin-top:1.25em;font-size:.9em;color:var(--muted);letter-spacing:.08em;text-align:right}
+@media(max-width:960px){.foreword{grid-template-columns:1fr;gap:1.8em}.foreword-art .img-zoom img{max-height:42vh}.foreword-text p{text-align:left}}
+
 
