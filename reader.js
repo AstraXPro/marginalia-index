@@ -226,3 +226,119 @@ dialog.onclose=()=>{
 };
 addEventListener('hashchange',follow);follow();
 })();
+
+// Editorial CMS Catalogue (200 topics: Codex 001-100 + Antigravity G001-G100)
+(()=>{
+const board=$('#cms-board');
+if(!board)return;
+const cards=$$('.cms-card',board);
+const tabs=$$('.cms-tab');
+const qIn=$('#cms-q'),volSel=$('#cms-vol'),stSel=$('#cms-status'),stats=$('#cms-stats');
+let track='all';
+
+const getFlag=(id,k)=>store.get('marginalia:cms:'+id+':'+k)==='1';
+const setFlag=(id,k,v)=>v?store.set('marginalia:cms:'+id+':'+k,'1'):store.del('marginalia:cms:'+id+':'+k);
+
+function syncCard(c){
+ const id=c.dataset.id;
+ const star=getFlag(id,'star'),done=getFlag(id,'done');
+ c.classList.toggle('is-star',star);
+ c.classList.toggle('is-done',done);
+ const bs=c.querySelector('[data-act="star"]'),bd=c.querySelector('[data-act="done"]');
+ if(bs){bs.setAttribute('aria-pressed',star?'true':'false');bs.textContent=star?'★ 已标优先':'☆ 优先'}
+ if(bd){bd.setAttribute('aria-pressed',done?'true':'false');bd.textContent=done?'✓ 已刊发':'○ 标为已写'}
+}
+
+function render(){
+ const q=(qIn?.value||'').trim().toLowerCase();
+ const vol=volSel?.value||'';
+ const st=stSel?.value||'';
+ let shown=0,stars=0,dones=0;
+ for(const c of cards){
+  const id=c.dataset.id;
+  const star=getFlag(id,'star'),done=getFlag(id,'done'),pick=c.dataset.pick==='1';
+  if(star)stars++;
+  if(done)dones++;
+  const okTrack=(track==='all'||c.dataset.track===track);
+  const okVol=(!vol||c.dataset.vol===vol);
+  const okQ=(!q||c.dataset.search.includes(q));
+  const okSt=(!st||(st==='star'&&star)||(st==='done'&&done)||(st==='todo'&&!done)||(st==='pick'&&pick));
+  const ok=okTrack&&okVol&&okQ&&okSt;
+  c.hidden=!ok;
+  if(ok)shown++;
+ }
+ if(stats)stats.textContent=`当前显示 ${shown} / ${cards.length} 题　·　已标优先 ${stars}　·　已刊发 ${dones}　（状态保存在当前浏览器）`;
+}
+
+cards.forEach(c=>{
+ syncCard(c);
+ c.querySelector('[data-act="star"]').onclick=()=>{
+  const id=c.dataset.id;setFlag(id,'star',!getFlag(id,'star'));syncCard(c);render();
+ };
+ c.querySelector('[data-act="done"]').onclick=()=>{
+  const id=c.dataset.id;setFlag(id,'done',!getFlag(id,'done'));syncCard(c);render();
+ };
+ const cp=c.querySelector('[data-act="copy"]');
+ if(cp)cp.onclick=()=>{
+  const id=c.dataset.id,title=c.dataset.title,tr=c.dataset.track==='codex'?'Codex《观风录·长文选题一百》':'Antigravity《重抄本与解剖刀·百题备忘录》';
+  const prompt=`请按《重抄本与解剖刀 · Palimpsest & Scalpel》一万字级深度专栏与 20+ 幅公版博物馆配图标准，依据 ${tr} 第 ${id} 题《${title}》核验原始档案与反例后撰稿并上线。`;
+  navigator.clipboard?.writeText(prompt).then(()=>{
+   const old=cp.textContent;cp.textContent='已复制约稿词 ✓';setTimeout(()=>cp.textContent=old,1500);
+  }).catch(()=>{window.prompt('复制约稿词：',prompt)});
+ };
+});
+
+tabs.forEach(t=>t.onclick=()=>{
+ track=t.dataset.track;
+ tabs.forEach(x=>x.setAttribute('aria-pressed',x===t?'true':'false'));
+ render();
+});
+[qIn,volSel,stSel].forEach(el=>{if(el)el.oninput=el.onchange=render});
+
+const rst=$('#cms-reset');
+if(rst)rst.onclick=()=>{
+ track='all';tabs.forEach(x=>x.setAttribute('aria-pressed',x.dataset.track==='all'?'true':'false'));
+ if(qIn)qIn.value='';if(volSel)volSel.value='';if(stSel)stSel.value='';
+ render();
+};
+
+const rnd=$('#cms-random');
+if(rnd)rnd.onclick=()=>{
+ const pool=cards.filter(c=>!c.hidden&&!getFlag(c.dataset.id,'done'));
+ const list=pool.length?pool:cards.filter(c=>!c.hidden);
+ if(!list.length)return;
+ const pick=list[Math.floor(Math.random()*list.length)];
+ cards.forEach(c=>c.classList.remove('is-flash'));
+ pick.classList.add('is-flash');
+ pick.scrollIntoView({behavior:'smooth',block:'center'});
+ setTimeout(()=>pick.classList.remove('is-flash'),3500);
+};
+
+const expBtn=$('#cms-export');
+if(expBtn)expBtn.onclick=()=>{
+ const data={};
+ cards.forEach(c=>{
+  const id=c.dataset.id,s=getFlag(id,'star'),d=getFlag(id,'done');
+  if(s||d)data[id]={star:s,done:d};
+ });
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='palimpsest-200-progress.json';a.click();URL.revokeObjectURL(a.href);
+};
+
+const impIn=$('#cms-import');
+if(impIn)impIn.onchange=ev=>{
+ const f=ev.target.files?.[0];if(!f)return;
+ f.text().then(txt=>{
+  const data=JSON.parse(txt);
+  Object.entries(data).forEach(([id,v])=>{
+   setFlag(id,'star',!!v.star);setFlag(id,'done',!!v.done);
+  });
+  cards.forEach(syncCard);render();
+ }).catch(()=>alert('JSON 格式无法解析'));
+ impIn.value='';
+};
+
+render();
+})();
+
