@@ -229,28 +229,30 @@ addEventListener('hashchange',follow);follow();
 
 // Editorial CMS Catalogue (200 topics: Codex 001-100 + Antigravity G001-G100)
 (()=>{
-const board=$('#cms-board');
+'use strict';
+const q=(s,r=document)=>r.querySelector(s), qa=(s,r=document)=>[...r.querySelectorAll(s)];
+const board=q('#cms-board');
 if(!board)return;
-const cards=$$('.cms-card',board);
-const tabs=$$('.cms-tab');
-const qIn=$('#cms-q'),volSel=$('#cms-vol'),stSel=$('#cms-status'),stats=$('#cms-stats');
+const cards=qa('.cms-card',board);
+const tabs=qa('.cms-tab');
+const qIn=q('#cms-q'),volSel=q('#cms-vol'),stSel=q('#cms-status'),stats=q('#cms-stats');
 let track='all';
 
-const getFlag=(id,k)=>store.get('marginalia:cms:'+id+':'+k)==='1';
-const setFlag=(id,k,v)=>v?store.set('marginalia:cms:'+id+':'+k,'1'):store.del('marginalia:cms:'+id+':'+k);
+const getFlag=(id,k)=>{try{return localStorage.getItem('marginalia:cms:'+id+':'+k)==='1'}catch{return false}};
+const setFlag=(id,k,v)=>{try{if(v)localStorage.setItem('marginalia:cms:'+id+':'+k,'1');else localStorage.removeItem('marginalia:cms:'+id+':'+k)}catch{}};
 
 function syncCard(c){
  const id=c.dataset.id;
  const star=getFlag(id,'star'),done=getFlag(id,'done');
  c.classList.toggle('is-star',star);
  c.classList.toggle('is-done',done);
- const bs=c.querySelector('[data-act="star"]'),bd=c.querySelector('[data-act="done"]');
+ const bs=q('[data-act="star"]',c),bd=q('[data-act="done"]',c);
  if(bs){bs.setAttribute('aria-pressed',star?'true':'false');bs.textContent=star?'★ 已标优先':'☆ 优先'}
  if(bd){bd.setAttribute('aria-pressed',done?'true':'false');bd.textContent=done?'✓ 已刊发':'○ 标为已写'}
 }
 
 function render(){
- const q=(qIn?.value||'').trim().toLowerCase();
+ const kw=(qIn?.value||'').trim().toLowerCase();
  const vol=volSel?.value||'';
  const st=stSel?.value||'';
  let shown=0,stars=0,dones=0;
@@ -261,7 +263,7 @@ function render(){
   if(done)dones++;
   const okTrack=(track==='all'||c.dataset.track===track);
   const okVol=(!vol||c.dataset.vol===vol);
-  const okQ=(!q||c.dataset.search.includes(q));
+  const okQ=(!kw||c.dataset.search.includes(kw));
   const okSt=(!st||(st==='star'&&star)||(st==='done'&&done)||(st==='todo'&&!done)||(st==='pick'&&pick));
   const ok=okTrack&&okVol&&okQ&&okSt;
   c.hidden=!ok;
@@ -272,19 +274,21 @@ function render(){
 
 cards.forEach(c=>{
  syncCard(c);
- c.querySelector('[data-act="star"]').onclick=()=>{
+ const bs=q('[data-act="star"]',c),bd=q('[data-act="done"]',c),cp=q('[data-act="copy"]',c);
+ if(bs)bs.onclick=()=>{
   const id=c.dataset.id;setFlag(id,'star',!getFlag(id,'star'));syncCard(c);render();
  };
- c.querySelector('[data-act="done"]').onclick=()=>{
+ if(bd)bd.onclick=()=>{
   const id=c.dataset.id;setFlag(id,'done',!getFlag(id,'done'));syncCard(c);render();
  };
- const cp=c.querySelector('[data-act="copy"]');
  if(cp)cp.onclick=()=>{
   const id=c.dataset.id,title=c.dataset.title,tr=c.dataset.track==='codex'?'Codex《观风录·长文选题一百》':'Antigravity《重抄本与解剖刀·百题备忘录》';
   const prompt=`请按《重抄本与解剖刀 · Palimpsest & Scalpel》一万字级深度专栏与 20+ 幅公版博物馆配图标准，依据 ${tr} 第 ${id} 题《${title}》核验原始档案与反例后撰稿并上线。`;
-  navigator.clipboard?.writeText(prompt).then(()=>{
-   const old=cp.textContent;cp.textContent='已复制约稿词 ✓';setTimeout(()=>cp.textContent=old,1500);
-  }).catch(()=>{window.prompt('复制约稿词：',prompt)});
+  if(navigator.clipboard?.writeText){
+   navigator.clipboard.writeText(prompt).then(()=>{
+    const old=cp.textContent;cp.textContent='已复制约稿词 ✓';setTimeout(()=>cp.textContent=old,1500);
+   }).catch(()=>{window.prompt('复制约稿词：',prompt)});
+  }else{window.prompt('复制约稿词：',prompt)}
  };
 });
 
@@ -295,14 +299,14 @@ tabs.forEach(t=>t.onclick=()=>{
 });
 [qIn,volSel,stSel].forEach(el=>{if(el)el.oninput=el.onchange=render});
 
-const rst=$('#cms-reset');
+const rst=q('#cms-reset');
 if(rst)rst.onclick=()=>{
  track='all';tabs.forEach(x=>x.setAttribute('aria-pressed',x.dataset.track==='all'?'true':'false'));
  if(qIn)qIn.value='';if(volSel)volSel.value='';if(stSel)stSel.value='';
  render();
 };
 
-const rnd=$('#cms-random');
+const rnd=q('#cms-random');
 if(rnd)rnd.onclick=()=>{
  const pool=cards.filter(c=>!c.hidden&&!getFlag(c.dataset.id,'done'));
  const list=pool.length?pool:cards.filter(c=>!c.hidden);
@@ -314,7 +318,7 @@ if(rnd)rnd.onclick=()=>{
  setTimeout(()=>pick.classList.remove('is-flash'),3500);
 };
 
-const expBtn=$('#cms-export');
+const expBtn=q('#cms-export');
 if(expBtn)expBtn.onclick=()=>{
  const data={};
  cards.forEach(c=>{
@@ -326,7 +330,7 @@ if(expBtn)expBtn.onclick=()=>{
  a.download='palimpsest-200-progress.json';a.click();URL.revokeObjectURL(a.href);
 };
 
-const impIn=$('#cms-import');
+const impIn=q('#cms-import');
 if(impIn)impIn.onchange=ev=>{
  const f=ev.target.files?.[0];if(!f)return;
  f.text().then(txt=>{
