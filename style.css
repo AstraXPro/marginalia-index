@@ -302,3 +302,42 @@ dialog.zoombox[open]{display:flex}
 
 
 
+
+/* Ultra-Capitalism Monograph Section */
+.uc-section{margin:1.2em 0 3.2em}
+.uc-banner{position:relative;padding:2.4em 2.8em 2em;margin-bottom:2.4em;background:linear-gradient(135deg,#132a52 0%,#1a3b70 55%,#14294a 100%);color:#f4efe4;border:2px solid #c59b43;box-shadow:0 14px 36px rgba(19,42,82,.18),inset 0 0 0 5px rgba(197,155,67,.18)}
+.uc-kicker{font-size:.82em;letter-spacing:.18em;text-transform:uppercase;color:#e5c372;margin-bottom:.55em;font-weight:600}
+.uc-banner h1,.uc-banner h2{margin:0 0 .35em;font-size:clamp(30px,2.5vw,44px);line-height:1.2;color:#fffdf8;font-style:italic;letter-spacing:.03em}
+.uc-banner-en{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-style:italic;color:#e5c372;margin-left:.35em;font-size:.82em}
+.uc-sub{margin:0 0 .9em;font-size:1.05em;color:#e8dfc9;line-height:1.6}
+.uc-sub i{font-family:'Cormorant Garamond',Georgia,serif;opacity:.82;font-size:.96em}
+.uc-intro{margin:0 0 1.25em;max-width:74ch;font-size:.96em;line-height:1.82;color:rgba(244,239,228,.88)}
+.uc-stats{display:flex;flex-wrap:wrap;gap:.65em 1.5em;padding:.8em 0 1.15em;border-top:1px solid rgba(229,195,114,.32);border-bottom:1px solid rgba(229,195,114,.32);font-size:.88em;color:#e8dfc9;margin-bottom:1.25em}
+.uc-stats strong{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.3em;color:#f3d27a;margin-right:.2em}
+.uc-tabs{display:flex;flex-wrap:wrap;gap:.55em}
+.uc-tab{padding:.42em .95em;border:1px solid rgba(229,195,114,.42);background:rgba(255,255,255,.06);color:#f4efe4;font-size:.86em;letter-spacing:.03em;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.uc-tab:hover{border-color:#f3d27a;background:rgba(243,210,122,.16)}
+.uc-tab[aria-pressed=true]{background:#c59b43;border-color:#f3d27a;color:#122443;font-weight:700;box-shadow:none}
+.uc-vol{margin:0 0 2.8em}
+.uc-vol.is-hidden{display:none}
+.uc-vol-head{display:flex;flex-direction:column;gap:.35em;margin:0 0 1.35em;padding:0 0 .75em;border-bottom:1px solid rgba(19,42,82,.22)}
+.uc-vol-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:.55em .9em}
+.uc-vol-code{display:inline-block;padding:.14em .62em;background:#1a3b70;color:#f3d27a;font-size:.82em;letter-spacing:.1em;font-weight:700;border:1px solid #c59b43}
+.uc-vol-title h3{margin:0;font-size:clamp(21px,1.55vw,28px);color:#14294a;font-style:italic}
+.uc-vol-title i{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.08em;color:var(--muted)}
+.uc-vol-desc{margin:0;max-width:78ch;font-size:.93em;line-height:1.74;color:var(--muted)}
+.uc-wall{grid-template-columns:repeat(4,minmax(0,1fr))}
+.uc-card{border-top:2px solid rgba(26,59,112,.22);padding-top:.85em;transition:transform .2s,border-color .2s}
+.uc-card:hover{border-top-color:#c59b43}
+.uc-card.is-flagship{border-top:3px solid #994d3b;background:linear-gradient(180deg,rgba(197,155,67,.09) 0%,rgba(244,239,228,0) 42%);padding:.85em .85em .5em}
+.uc-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4em;margin:.7em 0 .4em;font-size:.78em}
+.uc-code{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:1.18em;color:#1a3b70;letter-spacing:.06em}
+.uc-status{padding:.1em .5em;border:1px solid rgba(26,59,112,.26);color:var(--muted);font-size:.9em}
+.uc-status.flag{background:#994d3b;border-color:#994d3b;color:#fffdf8;font-weight:600}
+.uc-status.pub{background:#1a3b70;border-color:#1a3b70;color:#f3d27a;font-weight:600}
+.uc-card h3{font-size:clamp(17px,1.15vw,21px);line-height:1.38;margin:.1em 0 .25em;color:#14294a}
+.uc-en{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:.94em;color:#7a6a53;margin-bottom:.45em;line-height:1.35}
+.uc-card p{font-size:.89em;line-height:1.72;color:var(--type);margin:0}
+@media(max-width:1280px){.uc-wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.uc-wall{grid-template-columns:repeat(2,minmax(0,1fr))}.uc-banner{padding:1.6em 1.4em}}
+@media(max-width:560px){.uc-wall{grid-template-columns:1fr}}

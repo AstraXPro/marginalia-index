@@ -346,3 +346,20 @@ if(impIn)impIn.onchange=ev=>{
 render();
 })();
 
+
+/* Ultra-Capitalism Volume Filter (self-contained) */
+(()=>{
+ const root=document.getElementById('ultra-capitalism');
+ if(!root)return;
+ const tabs=[...root.querySelectorAll('.uc-tab')];
+ const vols=[...root.querySelectorAll('.uc-vol')];
+ tabs.forEach(btn=>{
+  btn.onclick=()=>{
+   const target=btn.dataset.ucFilter;
+   tabs.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+   vols.forEach(v=>{
+    v.classList.toggle('is-hidden',target!=='all'&&v.dataset.ucVol!==target);
+   });
+  };
+ });
+})();
