@@ -343,9 +343,9 @@ dialog.zoombox[open]{display:flex}
 @media(max-width:560px){.uc-wall{grid-template-columns:1fr}}
 
 /* Reading List & Essay Note Appendix */
-.essay .reading-list{list-style:none;margin:1.2em 0 2.4em;padding:1.4em 1.8em;background:rgba(26,59,112,.035);border:1px solid rgba(197,155,67,.42);border-left:4px solid #1a3b70;display:flex;flex-direction:column;gap:1em}
+.essay .reading-list{list-style:none;width:min(42em,100%);max-width:100%;box-sizing:border-box;margin:1.2em auto 2.4em;padding:1.4em 1.8em;background:rgba(26,59,112,.035);border:1px solid rgba(197,155,67,.42);border-left:4px solid #1a3b70;display:flex;flex-direction:column;gap:1em}
 .essay .reading-list li{position:relative;padding-left:1.35em;margin:0;font-size:.94em;line-height:1.82;color:var(--type)}
 .essay .reading-list li::before{content:'❖';position:absolute;left:0;top:.08em;color:#c59b43;font-size:.82em}
 .essay .reading-list li+li{padding-top:.85em;border-top:1px dashed rgba(26,59,112,.14)}
-.essay .essay-note{margin:1.2em 0 2em;padding:1.2em 1.6em;border-left:3px solid #c59b43;background:rgba(197,155,67,.06)}
+.essay .essay-note{width:min(37em,100%);box-sizing:border-box;margin:1.2em auto 2em;padding:1.2em 1.6em;border-left:3px solid #c59b43;background:rgba(197,155,67,.06)}
 .essay .essay-note p{margin:.45em 0;font-size:.94em;line-height:1.8}
