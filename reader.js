@@ -227,7 +227,7 @@ dialog.onclose=()=>{
 addEventListener('hashchange',follow);follow();
 })();
 
-// Editorial CMS Catalogue (200 topics: Codex 001-100 + Antigravity G001-G100)
+// Editorial Catalogue CMS (unified curated long-form topic bank)
 (()=>{
 'use strict';
 const q=(s,r=document)=>r.querySelector(s), qa=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -236,19 +236,20 @@ if(!board)return;
 const cards=qa('.cms-card',board);
 const tabs=qa('.cms-tab');
 const qIn=q('#cms-q'),volSel=q('#cms-vol'),stSel=q('#cms-status'),stats=q('#cms-stats');
-let track='all';
+let view='all';
 
 const getFlag=(id,k)=>{try{return localStorage.getItem('marginalia:cms:'+id+':'+k)==='1'}catch{return false}};
 const setFlag=(id,k,v)=>{try{if(v)localStorage.setItem('marginalia:cms:'+id+':'+k,'1');else localStorage.removeItem('marginalia:cms:'+id+':'+k)}catch{}};
+const isDoneCard=c=>c.dataset.published==='1'||getFlag(c.dataset.id,'done');
 
 function syncCard(c){
  const id=c.dataset.id;
- const star=getFlag(id,'star'),done=getFlag(id,'done');
+ const star=getFlag(id,'star'),done=isDoneCard(c),pub=c.dataset.published==='1';
  c.classList.toggle('is-star',star);
  c.classList.toggle('is-done',done);
  const bs=q('[data-act="star"]',c),bd=q('[data-act="done"]',c);
  if(bs){bs.setAttribute('aria-pressed',star?'true':'false');bs.textContent=star?'★ 已标优先':'☆ 优先'}
- if(bd){bd.setAttribute('aria-pressed',done?'true':'false');bd.textContent=done?'✓ 已刊发':'○ 标为已写'}
+ if(bd&&!pub){bd.setAttribute('aria-pressed',done?'true':'false');bd.textContent=done?'✓ 已刊发':'○ 标为已写'}
 }
 
 function render(){
@@ -258,18 +259,18 @@ function render(){
  let shown=0,stars=0,dones=0;
  for(const c of cards){
   const id=c.dataset.id;
-  const star=getFlag(id,'star'),done=getFlag(id,'done'),pick=c.dataset.pick==='1';
+  const star=getFlag(id,'star'),done=isDoneCard(c),pick=c.dataset.pick==='1';
   if(star)stars++;
   if(done)dones++;
-  const okTrack=(track==='all'||c.dataset.track===track);
+  const okView=(view==='all'||(view==='pick'&&pick)||(view==='todo'&&!done)||(view==='done'&&done));
   const okVol=(!vol||c.dataset.vol===vol);
   const okQ=(!kw||c.dataset.search.includes(kw));
   const okSt=(!st||(st==='star'&&star)||(st==='done'&&done)||(st==='todo'&&!done)||(st==='pick'&&pick));
-  const ok=okTrack&&okVol&&okQ&&okSt;
+  const ok=okView&&okVol&&okQ&&okSt;
   c.hidden=!ok;
   if(ok)shown++;
  }
- if(stats)stats.textContent=`当前显示 ${shown} / ${cards.length} 题　·　已标优先 ${stars}　·　已刊发 ${dones}　（状态保存在当前浏览器）`;
+ if(stats)stats.textContent=`当前显示 ${shown} / ${cards.length} 题　·　已标优先 ${stars}　·　已刊发 ${dones}　（个人标记保存在当前浏览器）`;
 }
 
 cards.forEach(c=>{
@@ -282,8 +283,8 @@ cards.forEach(c=>{
   const id=c.dataset.id;setFlag(id,'done',!getFlag(id,'done'));syncCard(c);render();
  };
  if(cp)cp.onclick=()=>{
-  const id=c.dataset.id,title=c.dataset.title,tr=c.dataset.track==='codex'?'Codex《观风录·长文选题一百》':'Antigravity《重抄本与解剖刀·百题备忘录》';
-  const prompt=`请按《重抄本与解剖刀 · Palimpsest & Scalpel》一万字级深度专栏与 20+ 幅公版博物馆配图标准，依据 ${tr} 第 ${id} 题《${title}》核验原始档案与反例后撰稿并上线。`;
+  const id=c.dataset.id,title=c.dataset.title;
+  const prompt=`请按《观风录 · The Marginalia》一万字级深度专栏与公版博物馆配图标准，依据选题总目 ${id}《${title}》核验原始档案与反例后撰稿并上线。`;
   if(navigator.clipboard?.writeText){
    navigator.clipboard.writeText(prompt).then(()=>{
     const old=cp.textContent;cp.textContent='已复制约稿词 ✓';setTimeout(()=>cp.textContent=old,1500);
@@ -293,7 +294,7 @@ cards.forEach(c=>{
 });
 
 tabs.forEach(t=>t.onclick=()=>{
- track=t.dataset.track;
+ view=t.dataset.view||'all';
  tabs.forEach(x=>x.setAttribute('aria-pressed',x===t?'true':'false'));
  render();
 });
@@ -301,14 +302,14 @@ tabs.forEach(t=>t.onclick=()=>{
 
 const rst=q('#cms-reset');
 if(rst)rst.onclick=()=>{
- track='all';tabs.forEach(x=>x.setAttribute('aria-pressed',x.dataset.track==='all'?'true':'false'));
+ view='all';tabs.forEach(x=>x.setAttribute('aria-pressed',x.dataset.view==='all'?'true':'false'));
  if(qIn)qIn.value='';if(volSel)volSel.value='';if(stSel)stSel.value='';
  render();
 };
 
 const rnd=q('#cms-random');
 if(rnd)rnd.onclick=()=>{
- const pool=cards.filter(c=>!c.hidden&&!getFlag(c.dataset.id,'done'));
+ const pool=cards.filter(c=>!c.hidden&&!isDoneCard(c));
  const list=pool.length?pool:cards.filter(c=>!c.hidden);
  if(!list.length)return;
  const pick=list[Math.floor(Math.random()*list.length)];
@@ -327,7 +328,7 @@ if(expBtn)expBtn.onclick=()=>{
  });
  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
- a.download='palimpsest-200-progress.json';a.click();URL.revokeObjectURL(a.href);
+ a.download='marginalia-catalogue-progress.json';a.click();URL.revokeObjectURL(a.href);
 };
 
 const impIn=q('#cms-import');

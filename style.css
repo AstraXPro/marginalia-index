@@ -287,14 +287,16 @@ dialog.zoombox[open]{display:flex}
 .cms-track{padding:.08em .5em;border:1px solid var(--line);font-size:.9em;color:var(--ink)}
 .cms-track.ag{border-color:rgba(153,77,59,.45);color:var(--rust)}
 .cms-pick{color:var(--rust);font-weight:600}
+.cms-pub{padding:.06em .5em;border:1px solid rgba(38,61,53,.45);color:var(--ink);background:rgba(38,61,53,.08);font-weight:600}
 .cms-card h3{font-size:clamp(19px,1.35vw,25px);line-height:1.4;margin:.1em 0;color:var(--ink)}
 .cms-card p{margin:0;font-size:.93em;line-height:1.82;color:var(--type)}
 .cms-note{margin:.2em 0 0;padding:.55em .85em;border-left:2px solid var(--rust);background:rgba(153,77,59,.05);font-size:.86em;line-height:1.72;color:var(--type)}
 .cms-refs{display:flex;flex-wrap:wrap;gap:.4em .9em;font-size:.82em;color:var(--muted);margin-top:.2em}
 .cms-refs a{color:var(--ink);text-decoration:underline;text-underline-offset:.18em}
 .cms-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65em;margin-top:auto;padding-top:.75em;border-top:1px dashed var(--line);font-size:.84em}
-.cms-actions button{padding:.22em .65em;border:1px solid var(--line);color:var(--ink);min-height:30px}
-.cms-actions button:hover{border-color:var(--rust);color:var(--rust)}
+.cms-actions button,.cms-actions .cms-read{padding:.22em .65em;border:1px solid var(--line);color:var(--ink);min-height:30px;display:inline-flex;align-items:center;text-decoration:none}
+.cms-actions button:hover,.cms-actions .cms-read:hover{border-color:var(--rust);color:var(--rust)}
+.cms-actions .cms-read{border-color:var(--ink);background:rgba(38,61,53,.06);font-weight:600}
 .cms-actions button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:none}
 .cms-actions .cms-copy{margin-left:auto}
 @media(max-width:960px){.cms-plates{grid-template-columns:repeat(3,minmax(0,1fr))}.cms-grid{grid-template-columns:1fr}}
