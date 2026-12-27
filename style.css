@@ -368,3 +368,25 @@ dialog.zoombox[open]{display:flex}
 @media(max-width:600px){.essay .ec-card{padding:1.2em 1.1em 1em}}
 
 
+
+/* Unified editorial catalogue */
+.cms-card{scroll-margin-top:190px;min-width:0;overflow-wrap:anywhere}
+.cms-id{text-decoration:none}
+.cms-id:hover,.cms-id:focus-visible{text-decoration:underline}
+.cms-series-mark{color:var(--rust);font-weight:600}
+.cms-card p.cms-subject{font-size:.82em;color:var(--muted)}
+.cms-controls input[type=search]{min-width:0}
+@media(max-width:600px){
+ .cms-bar{position:static}
+ .cms-card{scroll-margin-top:12px;padding:1em}
+ .cms-controls{gap:.55em .75em}
+ .cms-controls input[type=search]{flex-basis:100%;max-width:none}
+ .cms-controls select{max-width:100%}
+}
+
+.wrap:has(#cms-board) .parade .motif{min-width:0}
+.wrap:has(#cms-board) .parade img{max-width:100%;width:auto}
+@media(max-width:800px){
+ .wrap:has(#cms-board) nav div{justify-content:flex-start;gap:0 .9em;flex-wrap:wrap;min-width:0}
+ .wrap:has(#cms-board) .parade{grid-template-columns:repeat(4,minmax(0,1fr))}
+}

@@ -235,8 +235,20 @@ const board=q('#cms-board');
 if(!board)return;
 const cards=qa('.cms-card',board);
 const tabs=qa('.cms-tab');
+const seriesSel=q('#cms-series');
 const qIn=q('#cms-q'),volSel=q('#cms-vol'),stSel=q('#cms-status'),stats=q('#cms-stats');
 let view='all';
+const volumeGroups=qa('optgroup',volSel).map(group=>group.cloneNode(true));
+const publishedCard=c=>c.dataset.published==='1';
+
+function updateVolumes(){
+ const selection=volSel.value;
+ const series=seriesSel?.value;
+ volSel.replaceChildren(new Option('全部分辑',''),...volumeGroups
+  .filter(group=>!series||group.dataset.series===series)
+  .map(group=>group.cloneNode(true)));
+ volSel.value=qa('option',volSel).some(option=>option.value===selection)?selection:'';
+}
 
 const getFlag=(id,k)=>{try{return localStorage.getItem('marginalia:cms:'+id+':'+k)==='1'}catch{return false}};
 const setFlag=(id,k,v)=>{try{if(v)localStorage.setItem('marginalia:cms:'+id+':'+k,'1');else localStorage.removeItem('marginalia:cms:'+id+':'+k)}catch{}};
@@ -249,28 +261,32 @@ function syncCard(c){
  c.classList.toggle('is-done',done);
  const bs=q('[data-act="star"]',c),bd=q('[data-act="done"]',c);
  if(bs){bs.setAttribute('aria-pressed',star?'true':'false');bs.textContent=star?'★ 已标优先':'☆ 优先'}
- if(bd&&!pub){bd.setAttribute('aria-pressed',done?'true':'false');bd.textContent=done?'✓ 已刊发':'○ 标为已写'}
+ if(bd&&!pub){bd.setAttribute('aria-pressed',done?'true':'false');bd.textContent=done?'✓ 已标为已写':'○ 标为已写'}
 }
 
 function render(){
- const kw=(qIn?.value||'').trim().toLowerCase();
+ const words=(qIn?.value||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const series=seriesSel?.value||'';
  const vol=volSel?.value||'';
  const st=stSel?.value||'';
- let shown=0,stars=0,dones=0;
+ let shown=0,stars=0,written=0,published=0;
  for(const c of cards){
   const id=c.dataset.id;
   const star=getFlag(id,'star'),done=isDoneCard(c),pick=c.dataset.pick==='1';
   if(star)stars++;
-  if(done)dones++;
-  const okView=(view==='all'||(view==='pick'&&pick)||(view==='todo'&&!done)||(view==='done'&&done));
+  const pub=publishedCard(c);
+  if(pub)published++;
+  if(!pub&&done)written++;
+  const okView=(view==='all'||(view==='pick'&&pick)||(view==='todo'&&!done)||(view==='done'&&pub));
   const okVol=(!vol||c.dataset.vol===vol);
-  const okQ=(!kw||c.dataset.search.includes(kw));
-  const okSt=(!st||(st==='star'&&star)||(st==='done'&&done)||(st==='todo'&&!done)||(st==='pick'&&pick));
-  const ok=okView&&okVol&&okQ&&okSt;
+  const okSeries=!series||c.dataset.series===series;
+  const okQ=words.every(word=>c.dataset.search.includes(word));
+  const okSt=(!st||(st==='star'&&star)||(st==='done'&&pub)||(st==='written'&&done&&!pub)||(st==='todo'&&!done)||(st==='pick'&&pick));
+  const ok=okView&&okSeries&&okVol&&okQ&&okSt;
   c.hidden=!ok;
   if(ok)shown++;
  }
- if(stats)stats.textContent=`当前显示 ${shown} / ${cards.length} 题　·　已标优先 ${stars}　·　已刊发 ${dones}　（个人标记保存在当前浏览器）`;
+ if(stats)stats.textContent=`当前显示 ${shown} / ${cards.length} 题　·　已标优先 ${stars}　·　个人已写 ${written}　·　已刊归档 ${published}　（个人标记保存在当前浏览器）`;
 }
 
 cards.forEach(c=>{
@@ -284,7 +300,11 @@ cards.forEach(c=>{
  };
  if(cp)cp.onclick=()=>{
   const id=c.dataset.id,title=c.dataset.title;
-  const prompt=`请按《观风录 · The Marginalia》一万字级深度专栏与公版博物馆配图标准，依据选题总目 ${id}《${title}》核验原始档案与反例后撰稿并上线。`;
+  const refs=qa(".cms-refs a",c).map(a=>a.textContent.replace(/ ↗$/,"")+" "+a.href).join("\n");
+  const brief=q(".cms-summary",c)?.textContent||"";
+  const prompt=c.dataset.series==="erudite"
+   ? `请为《观风录》写一篇一万字级的博雅随笔，选题 ${id}《${title}》。从实物、图像或文献开篇，保留好奇、幽默和旁逸斜出的空间。核对拟题中的人物、年代和引语，区分史实与传说，注明资料与图像授权。\n\n${brief}\n\n${refs}`
+   : `请按《观风录 · The Marginalia》一万字级深度专栏与公版博物馆配图标准，依据选题总目 ${id}《${title}》核验原始档案与反例后撰稿并上线。`;
   if(navigator.clipboard?.writeText){
    navigator.clipboard.writeText(prompt).then(()=>{
     const old=cp.textContent;cp.textContent='已复制约稿词 ✓';setTimeout(()=>cp.textContent=old,1500);
@@ -299,13 +319,26 @@ tabs.forEach(t=>t.onclick=()=>{
  render();
 });
 [qIn,volSel,stSel].forEach(el=>{if(el)el.oninput=el.onchange=render});
+if(seriesSel)seriesSel.onchange=()=>{updateVolumes();render()};
 
-const rst=q('#cms-reset');
-if(rst)rst.onclick=()=>{
+function resetFilters(){
  view='all';tabs.forEach(x=>x.setAttribute('aria-pressed',x.dataset.view==='all'?'true':'false'));
  if(qIn)qIn.value='';if(volSel)volSel.value='';if(stSel)stSel.value='';
+ if(seriesSel){seriesSel.value='';updateVolumes()}
  render();
-};
+}
+const rst=q('#cms-reset');
+if(rst)rst.onclick=resetFilters;
+
+function selectLinkedCard(){
+ const id=location.hash.slice(1).toUpperCase();
+ if(!/^[CE]\d{3}$/.test(id))return;
+ const card=document.getElementById(id);
+ if(!card)return;
+ if(card.hidden)resetFilters();
+ requestAnimationFrame(()=>card.scrollIntoView({block:'start'}));
+}
+window.addEventListener('hashchange',selectLinkedCard);
 
 const rnd=q('#cms-random');
 if(rnd)rnd.onclick=()=>{
@@ -345,6 +378,7 @@ if(impIn)impIn.onchange=ev=>{
 };
 
 render();
+selectLinkedCard();
 })();
 
 
